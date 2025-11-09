@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational heart surgery simulation for middle school students. Learn anatomy and aneurysm repair safely.">
+  <meta name="keywords" content="heart surgery game, aneurysm repair, educational simulation, middle school biology">
+  <meta name="author" content="Dr. Six Seven Studios">
+  <title>Operation: Aneurysm - Safe Heart Surgery Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f7ff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 20px;
+    }
+    #game-area {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 340px;
+    }
+    .panel h2 {
+      color: #023e8a;
+    }
+    .tools button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      background: #00b4d8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tools button:hover {
+      background: #0096c7;
+    }
+    #status {
+      font-weight: bold;
+      margin-top: 20px;
+      color: #03045e;
+    }
+    svg {
+      max-width: 100%;
+    }
+    .highlight {
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🫀 Operation: Aneurysm</h1>
+    <p>Perform a safe heart surgery with Dr. Six Seven and Ava Pulse</p>
+  </header>
+
+  <main id="game-area">
+    <!-- Heart Panel -->
+    <section class="panel patient" aria-label="Heart anatomy panel">
+      <h2>Heart Anatomy</h2>
+      <svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Stylized heart with aneurysm">
+        <!-- Stylized heart -->
+        <path id="heart" d="M150 160 C140 150, 130 170, 150 190 C170 170, 160 150, 150 160 Z" fill="#d00000" stroke="#900" stroke-width="2"/>
+        <!-- Aneurysm -->
+        <circle id="aneurysm" cx="150" cy="145" r="10" fill="#ff6666" stroke="#990000" stroke-width="2" class="highlight"/>
+        <!-- Aorta -->
+        <rect x="145" y="110" width="10" height="30" fill="#ff4d4d"/>
+        <!-- Tool Label -->
+        <text id="tool-label" x="150" y="270" text-anchor="middle" font-size="16" fill="#333"></text>
+      </svg>
+      <p>Aneurysm detected on the aorta. Begin the repair process.</p>
+    </section>
+
+    <!-- Tool Tray -->
+    <section class="panel tools" aria-label="Surgical tool panel">
+      <h2>Surgical Tools</h2>
+      <button onclick="useTool('Scalpel')">🔪 Use Scalpel</button>
+      <button onclick="useTool('Clamp')">🗜️ Apply Clamp</button>
+      <button onclick="useTool('Graft')">🧬 Insert Graft</button>
+      <button onclick="useTool('Suture')">🧵 Suture Incision</button>
+    </section>
+  </main>
+
+  <p id="status">Status: Awaiting tool selection...</p>
+  <audio id="beep" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+
+  <script>
+    const status = document.getElementById('status');
+    const beep = document.getElementById('beep');
+    const aneurysm = document.getElementById('aneurysm');
+    const heart = document.getElementById('heart');
+    const label = document.getElementById('tool-label');
+
+    function useTool(tool) {
+      beep.play();
+      label.textContent = tool + " Activated";
+      switch(tool) {
+        case 'Scalpel':
+          aneurysm.setAttribute("fill", "#ff9999");
+          status.textContent = "Scalpel used: Incision made safely.";
+          break;
+        case 'Clamp':
+          aneurysm.setAttribute("stroke", "#333");
+          status.textContent = "Clamp applied: Blood flow controlled.";
+          break;
+        case 'Graft':
+          aneurysm.setAttribute("fill", "#00ff99");
+          status.textContent = "Graft inserted: Aneurysm repaired.";
+          break;
+        case 'Suture':
+          aneurysm.style.display = "none";
+          heart.setAttribute("fill", "#a00000");
+          status.textContent = "Sutures complete: Ava is stable and recovering.";
+          break;
+        default:
+          status.textContent = "Unknown tool.";
+      }
+    }
+  </script>
+</body>
+</html>
